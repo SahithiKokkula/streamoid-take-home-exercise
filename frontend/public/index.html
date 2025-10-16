@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Product Catalog Management</h1>
+            <p class="subtitle">Upload, manage, and search your product inventory</p>
+        </header>
+
+        <section class="card">
+            <h2>Upload CSV File</h2>
+            <form id="uploadForm">
+                <div class="file-upload-wrapper">
+                    <input type="file" id="csvFile" accept=".csv" required>
+                    <button type="submit" class="btn btn-primary">Upload & Process</button>
+                </div>
+            </form>
+            <div id="uploadResult" class="result-message"></div>
+        </section>
+
+        <section class="card">
+            <h2>Search & Filter Products</h2>
+            <form id="searchForm">
+                <div class="search-grid">
+                    <input type="text" id="brandFilter" placeholder="Brand (e.g., StreamThreads)">
+                    <input type="text" id="colorFilter" placeholder="Color (e.g., Red)">
+                    <input type="number" id="minPriceFilter" placeholder="Min Price">
+                    <input type="number" id="maxPriceFilter" placeholder="Max Price">
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <button type="button" id="clearFilters" class="btn btn-secondary">Clear Filters</button>
+                    <button type="button" id="loadAllProducts" class="btn btn-secondary">Load All Products</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <h2>Products</h2>
+                <div id="productStats" class="stats"></div>
+            </div>
+            
+            <div id="productsContainer">
+                <p class="empty-state">Upload a CSV file or click "Load All Products" to view items</p>
+            </div>
+
+            <!-- Pagination -->
+            <div id="paginationContainer" class="pagination"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
